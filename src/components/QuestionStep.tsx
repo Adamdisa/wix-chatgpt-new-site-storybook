@@ -9,11 +9,13 @@ const Q: Record<Step, { n: number; q: string; ph: string; skip: string; warm?: (
   job: { n: 3, q: 'What should people be able to do on your site?', ph: 'In your own words', skip: 'Skip for now' },
 };
 /* Types example names into the placeholder: type, hold, delete, next. Pauses while the field has text; static with reduced motion. */
+/* reduced motion, or ?plain (screenshots and Figma captures): show the first example, static */
+const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('plain');
 function useStreamedPlaceholder(ref: React.RefObject<HTMLInputElement>, on: boolean) {
   React.useEffect(() => {
     const el = ref.current;
     if (!on || !el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.placeholder = PH_NAMES[0]; return; }
+    if (still()) { el.placeholder = PH_NAMES[0]; return; }
     let i = 0, j = 0, dir = 1, t: number;
     const tick = () => {
       if (el.value) { t = window.setTimeout(tick, 500); return; }
@@ -32,7 +34,7 @@ function useStreamedFor(kind: string | undefined, base: string, on: boolean) {
   React.useEffect(() => {
     const list = kind ? PH_FOR[kind] : undefined;
     if (!on || !list) { setText(''); return; }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setText(list[0]); return; }
+    if (still()) { setText(list[0]); return; }
     let i = 0, j = 0, dir = 1, t: number;
     const tick = () => {
       const w = list[i]; j += dir; setText(w.slice(0, j));

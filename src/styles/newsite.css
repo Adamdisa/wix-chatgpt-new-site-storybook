@@ -24,3 +24,12 @@ html,body{height:auto}body{overflow:auto}
 
 .chips.types{gap:5px}.chips.types .chip{font-size:12.5px;padding:5px 10px}
 .field.q1{position:relative}.field .ghost{position:absolute;top:50%;transform:translateY(-50%);font-size:17px;color:var(--faint);pointer-events:none;white-space:nowrap;right:104px;overflow:hidden}
+
+.sbnotes{position:fixed;right:16px;bottom:16px;z-index:50;width:min(460px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.14);font-size:13px;line-height:1.45;color:var(--ink)}
+.sbnotes summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none}
+.sbnotes summary::-webkit-details-marker{display:none}
+.sbnotes[open] summary{border-bottom:1px solid var(--line)}
+.sbn-body{max-height:min(60vh,560px);overflow:auto;padding:4px 14px 12px}
+.sbn-body h4{margin:12px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.sbn-body ul{margin:0;padding-left:18px}.sbn-body li{margin:3px 0}
+.sbn-what{margin:10px 0 0;font-weight:500}

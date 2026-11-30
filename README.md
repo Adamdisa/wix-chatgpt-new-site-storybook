@@ -2,8 +2,9 @@
 
 What a person sees when they start a new site from the Wix page in ChatGPT. Every screen and state is a Storybook story, and the same stories are captured into Figma, so design and code match.
 
-- **Figma:** https://www.figma.com/design/bZH2gLLUDOVWPL3kqoFCpH (page "New site flow", 10 frames, labelled)
-- **Storybook:** `npm install && npm run storybook` (port 6020), or `npm run build-storybook`
+- **Figma:** https://www.figma.com/design/bZH2gLLUDOVWPL3kqoFCpH. Page "New site flow": 11 labelled screen frames. Page "Copy and behaviour": one card per screen state with the exact copy and the behaviour to build (same text as the Implementation notes panel in Storybook).
+- **Storybook:** `npm install && npm run storybook` (port 6020), or `npm run build-storybook`. Every story has an **Implementation notes** panel (bottom right) with the screen's exact copy and behaviour; add `?plain` to the story URL to hide it and to freeze the streaming text (used for Figma captures). The notes live in `src/stories/notes.ts`.
+- **Implementation prompt for Claude:** `IMPLEMENTATION_PROMPT.md` (paste it into Claude Code in the repo you are building in).
 - **Clickable prototype (the source of truth for behaviour):** the Create and Manage Home artifact, "New" user, https://claude.ai/artifact/NtfKuCkVwUu7qHEGgWv9bK
 - **Scope:** only the new-site experience. The manage side is not in here.
 
@@ -17,7 +18,7 @@ What a person sees when they start a new site from the Wix page in ChatGPT. Ever
 | 3 | Question 3: what it is for | `3 · What it is for` | Free text. Three suggestions for that kind of site are always shown (no "show suggestions" button). A matching answer sets the main button of the example site. "Skip for now". |
 | 4 | Domain | `4 · Domain` | Only when the domain picker is on. Three names, Choose, Skip for now, "I want another domain" (opens a field in the card). Nothing is bought here; the purchase happens on Wix after the build. |
 | 5 | Build | `5 · Build` | Same thread. Thread left, site right as a live tab. Four steps (Creating your site, <kind-specific step>, Writing pages and content, Publishing). The site fades in as steps finish. |
-| 6 | Site ready | `6 · Site ready` | Live address, claim link when a domain was chosen, draft of the first entries with Add all / Change something (nothing is on the site until the person says yes), Live / Waiting for your yes / Left for you. Kinds with no entries (blog, landing page) get "Three things … can do today". |
+| 6 | Site ready | `6 · Site ready` | Live address, claim link when a domain was chosen, draft of the first entries with Add all / Change something (nothing is on the site until the person says yes), Live / Waiting for your yes / Left for you. Kinds with no entries (blog, portfolio) get "Three things … can do today". |
 | E | Entry panel | `Entry · Start a new site panel` | For people who already have sites: always visible next to their latest site. Name field plus three live examples. Starting it skips question 1. |
 
 Rules that apply to the whole flow:
@@ -62,7 +63,7 @@ Behaviour that lives in the prototype, not in the stories (it needs real logic):
 
 ## Known gaps and decisions for the team
 
-- Not captured into Figma (they are in Storybook): name typed, what-it-is typed, domain with another-domain field, build at step 0, entry panel with a name typed.
+- Not captured into Figma (they are in Storybook, with notes in Figma): name typed, what-it-is typed, domain with another-domain field, build at step 0, entry panel with a name typed. Streaming text and Tab-to-accept cannot be shown in a static frame; see the notes cards.
 - The Figma frames are raw captures (editable layers, no component library). They are a visual spec, not a library; rebuild with the real design system when implementing.
 - No analytics events are defined yet.
 - The shell, photos and example sites are prototype assets.
