@@ -1,0 +1,23 @@
+/* Rules the new-site screens need on top of base.css, extracted from the prototype (home.html). */
+.q1{max-width:760px}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.hrow .plus{font-size:17px;line-height:1;font-weight:500}
+.nbp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:128%;transform:rotate(-3deg) translateY(6px);pointer-events:none}
+.nbp .bf{font-size:5.5px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.nbp .bf:nth-child(2){transform:translateY(-14px)}
+.q1w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:start;margin-top:6px}
+.chead{display:grid;gap:4px}
+.newp{border:2px solid var(--ink);border-radius:20px;background:var(--soft);padding:22px 22px 0;display:grid;gap:10px;align-content:start;overflow:hidden;min-width:0}
+.newp .field{min-width:0;max-width:100%}.newp .field input{min-width:0;flex:1}
+.newp small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);font-weight:700}
+.newp h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.08}
+.newp p{font-size:14.5px;color:var(--muted);margin:0}
+.newp .nbp{width:118%;margin-top:8px;transform:rotate(-3deg) translateY(10px)}
+.newp{align-self:start;border-width:1.5px;border-color:var(--line)}.newp .pri{background:var(--card);color:var(--ink);border:1px solid var(--line)}.newp .pri:hover{background:var(--hover);border-color:var(--ink)}
+.ferr{margin:8px 0 0;font-size:14px;color:#b3261e;font-weight:600}.ferr[hidden]{display:none}.wxhero{text-align:center;display:grid;gap:12px;justify-items:center;margin:2px 0 10px}.wxhero h1{font-size:clamp(26px,3.6vw,42px);font-weight:650;letter-spacing:-.03em;line-height:1.1;max-width:20ch;margin:4px 0 0}.wxhero p{margin:0;color:var(--muted);font-size:15px;line-height:1.5;max-width:52ch}
+.wxmark{font-weight:800;letter-spacing:.04em;font-size:22px;color:var(--muted)}.wxstrip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:0 0 6px}.wxstrip .wxmark{font-size:16px}
+/* storybook frame helpers */
+html,body{height:auto}body{overflow:auto}
+.sb-page{max-width:1080px;margin:0 auto;padding:24px 20px 60px;display:grid;gap:14px}
+.sb-shell{height:100vh}
+.q1{max-width:760px}
