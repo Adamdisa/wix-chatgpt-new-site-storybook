@@ -1,5 +1,5 @@
 import React from 'react';
-import { JOBS, PH_NAMES, SiteType, TYPE_CHIPS } from '../lib/site';
+import { JOBS, PH_FOR, PH_NAMES, SiteType, TYPE_CHIPS } from '../lib/site';
 import { SiteFrame } from './SiteFrame';
 
 export type Step = 'name' | 'what' | 'job';
@@ -26,15 +26,43 @@ function useStreamedPlaceholder(ref: React.RefObject<HTMLInputElement>, on: bool
     return () => window.clearTimeout(t);
   }, [on]);
 }
+/* After a kind chip is tapped the field holds the chip text and a grey "for ..." streams after it. */
+function useStreamedFor(kind: string | undefined, base: string, on: boolean) {
+  const [text, setText] = React.useState('');
+  React.useEffect(() => {
+    const list = kind ? PH_FOR[kind] : undefined;
+    if (!on || !list) { setText(''); return; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setText(list[0]); return; }
+    let i = 0, j = 0, dir = 1, t: number;
+    const tick = () => {
+      const w = list[i]; j += dir; setText(w.slice(0, j));
+      let d = dir > 0 ? 60 : 30;
+      if (dir > 0 && j >= w.length) { dir = -1; d = 1500; } else if (dir < 0 && j <= 0) { dir = 1; i = (i + 1) % list.length; d = 300; }
+      t = window.setTimeout(tick, d);
+    };
+    tick();
+    return () => window.clearTimeout(t);
+  }, [kind, on, base]);
+  return text;
+}
 export const EMPTY: Record<Step, string> = { name: 'Add a name, or choose "I don\'t have a name yet".', what: 'Describe it in a few words, or skip for now.', job: 'Say what people should be able to do, or skip for now.' };
 
 /* One of the three questions. Each is its own screen: the question on the left, the example site on the right.
    The example takes the name (and its address) as it is typed, the look of the kind of site, and the main button of what it is for. */
-export function QuestionStep({ step, name = '', about = '', type = 'business', job, value = '', error = false, hero = true, back }: {
-  step: Step; name?: string; about?: string; type?: SiteType; job?: string; value?: string; error?: boolean; hero?: boolean; back?: string;
+export function QuestionStep({ step, name = '', about = '', type = 'business', job, value = '', chip, error = false, hero = true, back }: {
+  step: Step; name?: string; about?: string; type?: SiteType; job?: string; value?: string; chip?: string; error?: boolean; hero?: boolean; back?: string;
 }) {
   const inputRef = React.useRef<HTMLInputElement>(null);
   useStreamedPlaceholder(inputRef, step === 'name');
+  const ghost = useStreamedFor(chip, value, step === 'what' && !!chip);
+  const [ghostLeft, setGhostLeft] = React.useState(22);
+  React.useLayoutEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    const cv = document.createElement('canvas').getContext('2d')!;
+    cv.font = getComputedStyle(el).font;
+    setGhostLeft(16 + cv.measureText(value).width + 6);
+  }, [value, ghost !== '']);
   const c = Q[step], cta = job ? (JOBS[type].find(j => j[1] === job) || [])[2] : undefined;
   const warm = c.warm ? c.warm(name) : '';
   return (
@@ -52,6 +80,7 @@ export function QuestionStep({ step, name = '', about = '', type = 'business', j
           {warm && <div className="warm">{warm}</div>}
           <h2>{c.q}</h2>
           <form className="field q1" onSubmit={e => e.preventDefault()}>
+            {ghost && <span className="ghost" aria-hidden="true" style={{ left: ghostLeft }}>{ghost}</span>}
             <input ref={inputRef} defaultValue={value} placeholder={c.ph} aria-label={c.q} aria-invalid={error || undefined} autoComplete="off" />
             <button className="pri">Next</button>
           </form>

@@ -23,3 +23,4 @@ html,body{height:auto}body{overflow:auto}
 .q1{max-width:760px}
 
 .chips.types{gap:5px}.chips.types .chip{font-size:12.5px;padding:5px 10px}
+.field.q1{position:relative}.field .ghost{position:absolute;top:50%;transform:translateY(-50%);font-size:17px;color:var(--faint);pointer-events:none;white-space:nowrap;right:104px;overflow:hidden}

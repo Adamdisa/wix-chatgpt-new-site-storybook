@@ -62,6 +62,16 @@ export const JOBS: Record<SiteType, string[][]> = {
 export const TYPE_CHIPS = [['Business', 'A local business'], ['Store', 'An online store'], ['Portfolio', 'A portfolio'], ['Bookings', 'A booking business'], ['Blog', 'A blog'], ['Restaurant', 'A restaurant'], ['Events', 'An events site']];
 /* example names typed one after another into the name field as a placeholder */
 export const PH_NAMES = ['Ember & Oak Candles', 'Northside Dental', 'Juniper Yoga Studio', 'Blue Door Bakery', 'Harbor Street Photography'];
+/* after a kind chip is tapped, "for ..." streams after the text; examples per kind (Tab / arrow right accepts the one on screen) */
+export const PH_FOR: Record<string, string[]> = {
+  Business: ['for plumbers and electricians', 'for a law firm', 'for a cleaning service', 'for a consulting studio'],
+  Store: ['for handmade candles', 'for vintage clothing', 'for pet supplies', 'for natural skincare'],
+  Portfolio: ['for a photographer', 'for an illustrator', 'for an architect', 'for a filmmaker'],
+  Bookings: ['for a yoga studio', 'for a hair salon', 'for a personal trainer', 'for a dental clinic'],
+  Blog: ['for travel stories', 'for home cooking', 'for startup advice', 'for book reviews'],
+  Restaurant: ['for a family pizzeria', 'for a sushi bar', 'for a coffee shop', 'for a food truck'],
+  Events: ['for a music festival', 'for wedding planning', 'for a tech meetup', 'for a charity gala'],
+};
 /* what is left for the owner after the build, per kind of site */
 export const LEFT: Record<SiteType, string[]> = {
   business: ['Contact details', 'Service area', 'A way to get paid'], store: ['A way to get paid', 'Shipping'], services: ['Your weekly hours', 'A way to get paid'],

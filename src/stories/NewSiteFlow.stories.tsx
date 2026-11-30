@@ -27,6 +27,7 @@ export const Q2_What: S = { name: '2 · What it is · empty', render: () => <Pag
 export const Q2_WhatTyped: S = { name: '2 · What it is · typed', render: () => <Page><QuestionStep step="what" name="Blue Door Bakery" about="local bakery" type="restaurant" value="A local bakery" hero={false} /></Page> };
 
 /* 3 · Question 3: what people should be able to do. Suggestions are always shown; the one that matches sets the example's main button. */
+export const Q2_WhatChip: S = { name: '2 · What it is · chip tapped (streams "for ...")', render: () => <Page><QuestionStep step="what" name="Blue Door Bakery" about="online store" type="store" value="An online store" chip="Store" hero={false} /></Page> };
 export const Q3_Job: S = { name: '3 · What it is for · empty', render: () => <Page><QuestionStep step="job" name="Blue Door Bakery" about="local bakery" type="restaurant" hero={false} /></Page> };
 export const Q3_JobPicked: S = { name: '3 · What it is for · suggestion picked', render: () => <Page><QuestionStep step="job" name="Blue Door Bakery" about="local bakery" type="restaurant" job="orders" value="People order ahead" hero={false} /></Page> };
 
