@@ -21,3 +21,5 @@ html,body{height:auto}body{overflow:auto}
 .sb-page{max-width:1080px;margin:0 auto;padding:24px 20px 60px;display:grid;gap:14px}
 .sb-shell{height:100vh}
 .q1{max-width:760px}
+
+.chips.types{gap:5px}.chips.types .chip{font-size:12.5px;padding:5px 10px}

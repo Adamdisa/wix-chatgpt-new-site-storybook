@@ -59,7 +59,9 @@ export const JOBS: Record<SiteType, string[][]> = {
   events: [['People buy tickets', 'tickets', 'Get tickets'], ['People RSVP for free', 'rsvp', 'RSVP'], ['People see the lineup and venue', 'info', 'See the lineup']],
 };
 /* chips under question 2: label shown, text that fills the field */
-export const TYPE_CHIPS = [['Store', 'An online store'], ['Portfolio', 'A portfolio'], ['Bookings', 'A booking business'], ['Blog', 'A blog'], ['Restaurant', 'A restaurant'], ['Events', 'An events site']];
+export const TYPE_CHIPS = [['Business', 'A local business'], ['Store', 'An online store'], ['Portfolio', 'A portfolio'], ['Bookings', 'A booking business'], ['Blog', 'A blog'], ['Restaurant', 'A restaurant'], ['Events', 'An events site']];
+/* example names typed one after another into the name field as a placeholder */
+export const PH_NAMES = ['Ember & Oak Candles', 'Northside Dental', 'Juniper Yoga Studio', 'Blue Door Bakery', 'Harbor Street Photography'];
 /* what is left for the owner after the build, per kind of site */
 export const LEFT: Record<SiteType, string[]> = {
   business: ['Contact details', 'Service area', 'A way to get paid'], store: ['A way to get paid', 'Shipping'], services: ['Your weekly hours', 'A way to get paid'],
