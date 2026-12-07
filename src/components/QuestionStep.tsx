@@ -84,7 +84,7 @@ export function QuestionStep({ step, name = '', about = '', type = 'business', j
           <form className="field q1" onSubmit={e => e.preventDefault()}>
             {ghost && <span className="ghost" aria-hidden="true" style={{ left: ghostLeft, cursor: 'pointer' }}>{ghost}</span>}
             <input ref={inputRef} defaultValue={value} placeholder={c.ph} aria-label={c.q} aria-invalid={error || undefined} autoComplete="off" />
-            <button className="pri">{last ? 'Add to Chat' : 'Next'}</button>
+            <button className="pri">{last ? 'Continue in Chat' : 'Next'}</button>
           </form>
           {error && <p className="ferr" role="alert">{EMPTY[step]}</p>}
           {drafted && <p className="hint" role="status">Your request is in the message box. Send it to start building your site.</p>}

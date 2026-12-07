@@ -80,11 +80,11 @@ export const NOTES: Record<string, Notes> = {
       'Skip link: "Skip for now"  ·  Error on empty Next: "Say what people should be able to do, or skip for now."',
       'Suggestions per kind (label → main button of the example site): Business: People ask for a quote → Get a quote · People book a visit → Book a visit · People find you and call → Call us. Store: People buy online → Shop now · People order custom pieces → Send a request · People find the shop and its hours → Find us. Services: People book a time online → Book now · People send a request first → Send a request · People find you and your hours → Find us. Restaurant: People order ahead → Order ahead · People find the place and its hours → Find us · People book a table → Reserve a table. Blog: People read and subscribe → Subscribe · People read and comment → Read the latest · People support my writing → Support the blog. Portfolio: People leave their details → Get in touch · People join a waitlist → Join the waitlist · People see my work → See the work. Events: People buy tickets → Get tickets · People RSVP for free → RSVP · People see the lineup and venue → See the lineup.',
     ],
-    behaviour: ['Tapping a suggestion fills the field with its label and focuses it; it does not submit.', 'Last question, so the button reads "Add to Chat" (it reads "Next" when the domain picker is on and a domain step follows). It writes the request into the ChatGPT message box; it does not send it. Rejected labels: "Send" (nothing is sent yet), "Start now" and "Start Building" (nothing starts until the person sends).'],
+    behaviour: ['Tapping a suggestion fills the field with its label and focuses it; it does not submit.', 'Last question, so the button reads "Continue in Chat" (it reads "Next" when the domain picker is on and a domain step follows). It writes the request into the ChatGPT message box; it does not send it. Rejected labels: "Send" (nothing is sent yet), "Start now" and "Start Building" (nothing starts until the person sends).'],
   },
   Q3_Drafted: {
-    what: 'Question 3 right after "Add to Chat". The request sits in the ChatGPT message box and the person still has to send it.',
-    copy: ['Line under the field: "Your request is in the message box. Send it to start building your site."', 'Button: "Add to Chat"'],
+    what: 'Question 3 right after "Continue in Chat". The request sits in the ChatGPT message box and the person still has to send it.',
+    copy: ['Line under the field: "Your request is in the message box. Send it to start building your site."', 'Button: "Continue in Chat"'],
     behaviour: ['The brief is written into the message box, which gets focus. The build starts only when the person presses Enter or Send; until then nothing is built.', 'The line is announced to screen readers (role="status") and stays until the person sends.'],
   },
   Q3_JobPicked: {
