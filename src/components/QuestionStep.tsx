@@ -51,8 +51,8 @@ export const EMPTY: Record<Step, string> = { name: 'Add a name, or choose "I don
 
 /* One of the three questions. Each is its own screen: the question on the left, the example site on the right.
    The example takes the name (and its address) as it is typed, the look of the kind of site, and the main button of what it is for. */
-export function QuestionStep({ step, name = '', about = '', type = 'business', job, value = '', chip, error = false, hero = true, back }: {
-  step: Step; name?: string; about?: string; type?: SiteType; job?: string; value?: string; chip?: string; error?: boolean; hero?: boolean; back?: string;
+export function QuestionStep({ step, name = '', about = '', type = 'business', job, value = '', chip, error = false, hero = true, back, last = false, drafted = false }: {
+  step: Step; name?: string; about?: string; type?: SiteType; job?: string; value?: string; chip?: string; error?: boolean; hero?: boolean; back?: string; last?: boolean; drafted?: boolean;
 }) {
   const inputRef = React.useRef<HTMLInputElement>(null);
   useStreamedPlaceholder(inputRef, step === 'name');
@@ -82,11 +82,12 @@ export function QuestionStep({ step, name = '', about = '', type = 'business', j
           {warm && <div className="warm">{warm}</div>}
           <h2>{c.q}</h2>
           <form className="field q1" onSubmit={e => e.preventDefault()}>
-            {ghost && <span className="ghost" aria-hidden="true" style={{ left: ghostLeft }}>{ghost}</span>}
+            {ghost && <span className="ghost" aria-hidden="true" style={{ left: ghostLeft, cursor: 'pointer' }}>{ghost}</span>}
             <input ref={inputRef} defaultValue={value} placeholder={c.ph} aria-label={c.q} aria-invalid={error || undefined} autoComplete="off" />
-            <button className="pri">Next</button>
+            <button className="pri">{last ? 'Add to Chat' : 'Next'}</button>
           </form>
           {error && <p className="ferr" role="alert">{EMPTY[step]}</p>}
+          {drafted && <p className="hint" role="status">Your request is in the message box. Send it to start building your site.</p>}
           {step === 'what' && <div className="chips types" role="group" aria-label="Kinds of site">{TYPE_CHIPS.map(t => <button key={t[0]} type="button" className="chip">{t[0]}</button>)}</div>}
           {step === 'job' && <div className="chips">{JOBS[type].map(j => <button key={j[1]} type="button" className="chip">{j[0]}</button>)}</div>}
           <div className="acts"><button className="lnk">{c.skip}</button></div>

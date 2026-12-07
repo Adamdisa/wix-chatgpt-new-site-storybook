@@ -29,8 +29,9 @@ export const Q2_WhatTyped: S = { parameters: { notes: NOTES.Q2_WhatTyped }, name
 
 /* 3 · Question 3: what people should be able to do. Suggestions are always shown; the one that matches sets the example's main button. */
 export const Q2_WhatChip: S = { parameters: { notes: NOTES.Q2_WhatChip }, name: '2 · What it is · chip tapped (streams "for ...")', render: () => <Page><QuestionStep step="what" name="Blue Door Bakery" about="online store" type="store" value="An online store" chip="Store" hero={false} /></Page> };
-export const Q3_Job: S = { parameters: { notes: NOTES.Q3_Job }, name: '3 · What it is for · empty', render: () => <Page><QuestionStep step="job" name="Blue Door Bakery" about="local bakery" type="restaurant" hero={false} /></Page> };
-export const Q3_JobPicked: S = { parameters: { notes: NOTES.Q3_JobPicked }, name: '3 · What it is for · suggestion picked', render: () => <Page><QuestionStep step="job" name="Blue Door Bakery" about="local bakery" type="restaurant" job="orders" value="People order ahead" hero={false} /></Page> };
+export const Q3_Job: S = { parameters: { notes: NOTES.Q3_Job }, name: '3 · What it is for · empty', render: () => <Page><QuestionStep step="job" name="Blue Door Bakery" about="local bakery" type="restaurant" hero={false} last /></Page> };
+export const Q3_JobPicked: S = { parameters: { notes: NOTES.Q3_JobPicked }, name: '3 · What it is for · suggestion picked', render: () => <Page><QuestionStep step="job" name="Blue Door Bakery" about="local bakery" type="restaurant" job="orders" value="People order ahead" hero={false} last /></Page> };
+export const Q3_Drafted: S = { parameters: { notes: NOTES.Q3_Drafted }, name: '3 · Added to chat', render: () => <Page><QuestionStep step="job" name="Blue Door Bakery" about="local bakery" type="restaurant" job="orders" value="People order ahead" hero={false} last drafted /></Page> };
 
 /* 4 · Domain. Shown once, last before the build, and only when the domain picker is on. */
 export const Domain: S = { parameters: { notes: NOTES.Domain }, name: '4 · Domain · default', render: () => <Page><FinishLayout name="Blue Door Bakery" about="local bakery" type="restaurant" job="orders"><DomainCard name="Blue Door Bakery" about="local bakery" type="restaurant" job="orders" /></FinishLayout></Page> };

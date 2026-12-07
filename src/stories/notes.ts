@@ -17,7 +17,7 @@ export const NOTES: Record<string, Notes> = {
       SHARED_CAPTION,
     ],
     behaviour: [
-      'The input is empty and shows a streamed placeholder: it types one example name, holds, deletes, then types the next. Names, in order: Ember & Oak Candles, Northside Dental, Juniper Yoga Studio, Blue Door Bakery, Harbor Street Photography.',
+      'The input is empty and shows a streamed placeholder: it types one example name, holds, deletes, then types the next. Names, in order: Ember and Oak Candles, Northside Dental, Juniper Yoga Studio, Blue Door Bakery, Harbor Street Photography.',
       'Timing: 70 ms per character typing, hold 1400 ms, 35 ms per character deleting, 350 ms pause before the next name. The loop pauses while the field has text. With prefers-reduced-motion it shows the first name, static. The input keeps its aria-label; the placeholder is decoration.',
       'While the person types, the example site takes the name (max 34 characters, trimmed) and shows its address as slug.wixsite.com (lowercase, spaces to hyphens, no punctuation).',
       'Next with text → question 2 with the name stored. Skip → question 2 with no name. The field has focus when the screen opens.',
@@ -46,7 +46,7 @@ export const NOTES: Record<string, Notes> = {
     ],
     behaviour: [
       'The chips sit on one row when the column is wide enough (about 500 px for all seven) and wrap only on narrow widths. Chip size: 12.5 px text, 5 px 10 px padding, 5 px gap.',
-      'Each chip fills the field with its phrase: Business → "A local business", Store → "An online store", Portfolio → "A portfolio", Bookings → "A booking business", Blog → "A blog", Restaurant → "A restaurant", Events → "An events site". It does not submit.',
+      'Each chip fills the field with its phrase: Business → "A local business", Store → "An online store", Portfolio → "A portfolio", Bookings → "A business taking bookings", Blog → "A blog", Restaurant → "A restaurant", Events → "An events site". It does not submit.',
       'Anything the first typed line already said (name or kind) is not asked again.',
     ],
   },
@@ -63,12 +63,12 @@ export const NOTES: Record<string, Notes> = {
     what: 'Question 2 right after a kind chip was tapped (here: Store). A grey "for …" streams after the chip text.',
     copy: [
       'Field text: the chip phrase, for example "An online store".',
-      'Streamed suffix examples per chip (cycled in this order): Business: for plumbers and electricians · for a law firm · for a cleaning service · for a consulting studio. Store: for handmade candles · for vintage clothing · for pet supplies · for natural skincare. Portfolio: for a photographer · for an illustrator · for an architect · for a filmmaker. Bookings: for a yoga studio · for a hair salon · for a personal trainer · for a dental clinic. Blog: for travel stories · for home cooking · for startup advice · for book reviews. Restaurant: for a family pizzeria · for a sushi bar · for a coffee shop · for a food truck. Events: for a music festival · for wedding planning · for a tech meetup · for a charity gala.',
+      'Streamed suffix examples per chip (cycled in this order): Business: for home repairs · for legal services · for house cleaning · for business consulting. Store: for handmade candles · for vintage clothing · for pet supplies · for natural skincare. Portfolio: for wedding photography · for illustrations · for architecture work · for short films. Bookings: for yoga classes · for haircuts · for personal training · for dental checkups. Blog: for travel stories · for home cooking · for startup advice · for book reviews. Restaurant: serving wood-fired pizza · serving fresh sushi · serving street tacos · serving homestyle Italian. Events: for music festivals · for weddings · for tech meetups · for charity galas.',
     ],
     behaviour: [
       'The suffix is grey (--faint), 17 px like the field, placed after the text with a 6 px gap, aria-hidden, not selectable, and it stops 104 px before the right edge so it never runs under the Next button.',
       'It types at 60 ms per character, holds 1500 ms, deletes at 30 ms, pauses 300 ms, then shows the next example for that chip. It restarts from the first example when another chip is tapped.',
-      'Tab or ArrowRight with the caret at the end of the field accepts the example on screen: the text becomes "<chip phrase> <example>", the suffix disappears and the example site updates.',
+      'Tab or ArrowRight with the caret at the end of the field, or a tap on the grey text (touch has no Tab), accepts the example on screen: the text becomes "<chip phrase> <example>", the suffix disappears and the example site updates.',
       'As soon as the field text differs from the chip phrase (the person typed or deleted), the suffix disappears for good. With prefers-reduced-motion it shows the first example, static.',
     ],
   },
@@ -80,7 +80,12 @@ export const NOTES: Record<string, Notes> = {
       'Skip link: "Skip for now"  ·  Error on empty Next: "Say what people should be able to do, or skip for now."',
       'Suggestions per kind (label → main button of the example site): Business: People ask for a quote → Get a quote · People book a visit → Book a visit · People find you and call → Call us. Store: People buy online → Shop now · People order custom pieces → Send a request · People find the shop and its hours → Find us. Services: People book a time online → Book now · People send a request first → Send a request · People find you and your hours → Find us. Restaurant: People order ahead → Order ahead · People find the place and its hours → Find us · People book a table → Reserve a table. Blog: People read and subscribe → Subscribe · People read and comment → Read the latest · People support my writing → Support the blog. Portfolio: People leave their details → Get in touch · People join a waitlist → Join the waitlist · People see my work → See the work. Events: People buy tickets → Get tickets · People RSVP for free → RSVP · People see the lineup and venue → See the lineup.',
     ],
-    behaviour: ['Tapping a suggestion fills the field with its label and focuses it; it does not submit.'],
+    behaviour: ['Tapping a suggestion fills the field with its label and focuses it; it does not submit.', 'Last question, so the button reads "Add to Chat" (it reads "Next" when the domain picker is on and a domain step follows). It writes the request into the ChatGPT message box; it does not send it. Rejected labels: "Send" (nothing is sent yet), "Start now" and "Start Building" (nothing starts until the person sends).'],
+  },
+  Q3_Drafted: {
+    what: 'Question 3 right after "Add to Chat". The request sits in the ChatGPT message box and the person still has to send it.',
+    copy: ['Line under the field: "Your request is in the message box. Send it to start building your site."', 'Button: "Add to Chat"'],
+    behaviour: ['The brief is written into the message box, which gets focus. The build starts only when the person presses Enter or Send; until then nothing is built.', 'The line is announced to screen readers (role="status") and stays until the person sends.'],
   },
   Q3_JobPicked: {
     what: 'Question 3 after a suggestion was picked.',

@@ -59,18 +59,18 @@ export const JOBS: Record<SiteType, string[][]> = {
   events: [['People buy tickets', 'tickets', 'Get tickets'], ['People RSVP for free', 'rsvp', 'RSVP'], ['People see the lineup and venue', 'info', 'See the lineup']],
 };
 /* chips under question 2: label shown, text that fills the field */
-export const TYPE_CHIPS = [['Business', 'A local business'], ['Store', 'An online store'], ['Portfolio', 'A portfolio'], ['Bookings', 'A booking business'], ['Blog', 'A blog'], ['Restaurant', 'A restaurant'], ['Events', 'An events site']];
+export const TYPE_CHIPS = [['Business', 'A local business'], ['Store', 'An online store'], ['Portfolio', 'A portfolio'], ['Bookings', 'A business taking bookings'], ['Blog', 'A blog'], ['Restaurant', 'A restaurant'], ['Events', 'An events site']];
 /* example names typed one after another into the name field as a placeholder */
-export const PH_NAMES = ['Ember & Oak Candles', 'Northside Dental', 'Juniper Yoga Studio', 'Blue Door Bakery', 'Harbor Street Photography'];
-/* after a kind chip is tapped, "for ..." streams after the text; examples per kind (Tab / arrow right accepts the one on screen) */
+export const PH_NAMES = ['Ember and Oak Candles', 'Northside Dental', 'Juniper Yoga Studio', 'Blue Door Bakery', 'Harbor Street Photography'];
+/* after a kind chip is tapped, "for ..." streams after the text; examples per kind (Tab, arrow right or a tap on it accepts the one on screen) */
 export const PH_FOR: Record<string, string[]> = {
-  Business: ['for plumbers and electricians', 'for a law firm', 'for a cleaning service', 'for a consulting studio'],
+  Business: ['for home repairs', 'for legal services', 'for house cleaning', 'for business consulting'],
   Store: ['for handmade candles', 'for vintage clothing', 'for pet supplies', 'for natural skincare'],
-  Portfolio: ['for a photographer', 'for an illustrator', 'for an architect', 'for a filmmaker'],
-  Bookings: ['for a yoga studio', 'for a hair salon', 'for a personal trainer', 'for a dental clinic'],
+  Portfolio: ['for wedding photography', 'for illustrations', 'for architecture work', 'for short films'],
+  Bookings: ['for yoga classes', 'for haircuts', 'for personal training', 'for dental checkups'],
   Blog: ['for travel stories', 'for home cooking', 'for startup advice', 'for book reviews'],
-  Restaurant: ['for a family pizzeria', 'for a sushi bar', 'for a coffee shop', 'for a food truck'],
-  Events: ['for a music festival', 'for wedding planning', 'for a tech meetup', 'for a charity gala'],
+  Restaurant: ['serving wood-fired pizza', 'serving fresh sushi', 'serving street tacos', 'serving homestyle Italian'],
+  Events: ['for music festivals', 'for weddings', 'for tech meetups', 'for charity galas'],
 };
 /* what is left for the owner after the build, per kind of site */
 export const LEFT: Record<SiteType, string[]> = {
